@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Project 2 is a classroom demo: the community bank is intentionally
+    // readable and writable without authentication while the app is marked.
+    // Tighten this rule before any real deployment.
+    match /community_bank/{docId} {
+      allow read, create, update: if true;
+    }
+  }
+}

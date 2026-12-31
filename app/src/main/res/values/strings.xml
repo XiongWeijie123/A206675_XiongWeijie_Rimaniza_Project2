@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Project 2 naming format: MatricNo_Name_Instructor_Project2 -->
+    <string name="app_name">EcoTrack Project 2</string>
+</resources>

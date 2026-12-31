@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A206675_XiongWeijie_Rimaniza_Project2 · e-Portfolio</title>
+  <style>
+    :root {
+      --green: #2d5b38;
+      --green-2: #3b6945;
+      --green-soft: #d3e8d2;
+      --green-pale: #f2f6ee;
+      --bg: #f8faf3;
+      --text: #1f241f;
+      --muted: #596158;
+      --line: #d8e0d4;
+      --amber: #a8640b;
+      --amber-bg: #fff4d6;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--green-2); }
+    header.top {
+      background: linear-gradient(135deg, #2d5b38, #4c7d54);
+      color: #fff;
+      padding: 44px 22px 36px;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; }
+    header.top h1 { margin: 0 0 6px; font-size: 30px; letter-spacing: 0.2px; }
+    header.top .sub { color: #dff2e0; margin: 0 0 16px; font-size: 15px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+    }
+    nav.bar {
+      position: sticky; top: 0; z-index: 10;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      padding: 8px 16px;
+      display: flex; flex-wrap: wrap; gap: 4px; justify-content: center;
+    }
+    nav.bar a {
+      text-decoration: none; color: var(--green);
+      padding: 6px 12px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+    }
+    nav.bar a:hover { background: var(--green-pale); }
+    main { padding: 26px 18px 60px; }
+    section { margin: 0 0 34px; }
+    h2 {
+      font-size: 21px; color: var(--green);
+      border-bottom: 2px solid var(--green-soft);
+      padding-bottom: 6px; margin: 0 0 14px;
+    }
+    h3 { font-size: 16.5px; margin: 18px 0 8px; color: var(--green-2); }
+    h4 { font-size: 14.5px; margin: 14px 0 6px; }
+    p { margin: 0 0 10px; }
+    .card {
+      background: #fff; border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 18px 20px; margin: 0 0 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .shots { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 10px; }
+    .shots figure { margin: 0; width: 150px; }
+    .shots img {
+      width: 150px; height: 300px; object-fit: cover; object-position: top;
+      border-radius: 10px; border: 1px solid var(--line); display: block;
+      background: #eef2ea;
+    }
+    .shots figcaption { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .placeholder {
+      border: 2px dashed #c2cdbd; border-radius: 10px;
+      background: var(--green-pale); color: var(--muted);
+      padding: 14px 16px; font-size: 13px; margin: 8px 0;
+    }
+    .todo {
+      display: inline-block; background: var(--amber-bg); color: var(--amber);
+      border: 1px solid #f0d48f; border-radius: 6px;
+      padding: 1px 8px; font-size: 12px; font-weight: 600;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 12px; }
+    .chip {
+      background: var(--green-pale); color: var(--green);
+      border: 1px solid var(--green-soft); border-radius: 999px;
+      padding: 3px 12px; font-size: 12.5px; font-weight: 600;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 13.5px; }
+    th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+    th { background: var(--green-soft); color: var(--green); }
+    tr:nth-child(even) td { background: #fafcf8; }
+    ul { margin: 4px 0 12px; padding-left: 22px; }
+    li { margin: 3px 0; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+    .btn {
+      display: inline-block; background: var(--green); color: #fff;
+      text-decoration: none; padding: 6px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: 600;
+    }
+    footer {
+      border-top: 1px solid var(--line); padding: 18px; text-align: center;
+      font-size: 12.5px; color: var(--muted);
+    }
+    @media (max-width: 720px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      header.top h1 { font-size: 23px; }
+      .shots figure, .shots img { width: 130px; height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>A206675_XiongWeijie_Rimaniza_Project2</h1>
+    <p class="sub">Xiong Weijie · e-Portfolio · Bachelor of Computer Science (Software Engineering) · TM2213 Mobile Application Programming · SDG 12</p>
+    <div class="tag-row">
+      <span class="tag">Matric: A206675</span>
+      <span class="tag">Instructor: Rimaniza</span>
+      <span class="tag">EcoTrack — SDG 12</span>
+      <span class="tag">Kotlin · Jetpack Compose</span>
+      <span class="tag">Room · Retrofit · Firestore · GPS</span>
+    </div>
+  </div>
+</header>
+
+<nav class="bar">
+  <a href="#profile">Profile</a>
+  <a href="#labs">Labs 1–5</a>
+  <a href="#projects">Projects 1–2</a>
+  <a href="#reflection">Reflection</a>
+  <a href="#skills">Skills</a>
+  <a href="#resources">Resources</a>
+  <a href="#links">Links</a>
+</nav>
+
+<main class="wrap">
+
+  <!-- ================= 1. STUDENT PROFILE ================= -->
+  <section id="profile">
+    <h2>1. Student Profile</h2>
+    <div class="card">
+      <table>
+        <tr><th>Name</th><td>熊伟杰 (Xiong Weijie)</td></tr>
+        <tr><th>Matric No.</th><td>A206675</td></tr>
+        <tr><th>Programme</th><td>Bachelor of Computer Science (Software Engineering)</td></tr>
+        <tr><th>Instructor</th><td>Rimaniza</td></tr>
+        <tr><th>Course</th><td>TM2213 Mobile Application Programming</td></tr>
+        <tr><th>Chosen SDG</th><td>SDG 12 — Responsible Consumption and Production</td></tr>
+      </table>
+      <h4>Short introduction</h4>
+      <p>I am a student learning Android development with Kotlin and Jetpack Compose. Across five labs
+      and two projects I built <strong>EcoTrack</strong>, a water-saving app that grows from a static
+      card UI into a connected, persistent and sensor-aware application.</p>
+      <h4>Learning goals</h4>
+      <ul>
+        <li>Build multi-screen Compose apps with clear state management and navigation.</li>
+        <li>Persist data offline with Room and sync shared data to the cloud with Firestore.</li>
+        <li>Consume a public REST API with Retrofit and use an on-device sensor (GPS).</li>
+        <li>Explain, and modify live, every layer of the app during the Q&amp;A.</li>
+      </ul>
+      <h4>SDG statement (one line)</h4>
+      <p><em>EcoTrack turns every household water saving into a visible number — persisted on the
+      device, shared with the community, and enriched with live weather — so that responsible
+      consumption becomes a repeatable daily habit (SDG 12.2 / 12.5).</em></p>
+    </div>
+  </section>
+
+  <!-- ================= 2. LAB SUBMISSIONS ================= -->
+  <section id="labs">
+    <h2>2. Lab Submissions</h2>
+
+    <!-- Lab 1 -->
+    <div class="card">
+      <h3>Lab 1 — UI (static card layout)</h3>
+      <div class="shots">
+        <figure><img src="assets/lab1_1_static_card.png" alt="Lab 1 static EcoTrack card"><figcaption>Static EcoTrack card — no interaction wired yet</figcaption></figure>
+      </div>
+      <p><strong>Video:</strong> <a href="https://youtu.be/Qpo_fVJq5y0" target="_blank" rel="noopener">Lab 1 — YouTube (Unlisted)</a></p>
+      <p><strong>Reflection:</strong> The first lab was about understanding the Compose mental model:
+      a UI is a function of state, and simple composables like <code>Column</code>,
+      <code>Row</code> and <code>Card</code> are enough to lay out a real card. The hardest part was
+      replacing the habit of thinking in XML layouts with thinking in composable functions.</p>
+    </div>
+
+    <!-- Lab 2 -->
+    <div class="card">
+      <h3>Lab 2 — Interaction with Jetpack Compose</h3>
+      <div class="shots">
+        <figure><img src="assets/lab2_1_home.png" alt="Lab 2 home"><figcaption>Home — EcoTrack</figcaption></figure>
+        <figure><img src="assets/lab2_2_greeting.png" alt="Lab 2 greeting"><figcaption>Name → greeting</figcaption></figure>
+        <figure><img src="assets/lab2_3_logged.png" alt="Lab 2 logged"><figcaption>Log 15 L of water</figcaption></figure>
+      </div>
+      <p><strong>Video:</strong> <a href="https://youtu.be/AyAXq3u6sS8" target="_blank" rel="noopener">Lab 2 — YouTube (Unlisted)</a></p>
+      <p><strong>Reflection:</strong> This lab introduced state hoisting: the text fields and buttons
+      are stateless children, while the values and callbacks live at the top of the screen with
+      <code>remember { mutableStateOf(...) }</code>. Typing into a field or pressing a button now
+      visibly changes the greeting, the total litres and the progress bar — the first time the UI
+      felt "alive".</p>
+    </div>
+
+    <!-- Lab 3 -->
+    <div class="card">
+      <h3>Lab 3 — Material Design</h3>
+      <div class="shots">
+        <figure><img src="assets/lab3_1_home.png" alt="Lab 3 home"><figcaption>Material 3 light</figcaption></figure>
+        <figure><img src="assets/lab3_2_logged.png" alt="Lab 3 logged"><figcaption>After logging</figcaption></figure>
+        <figure><img src="assets/lab3_3_dark.png" alt="Lab 3 dark"><figcaption>Dark colour scheme</figcaption></figure>
+      </div>
+      <p><strong>Video:</strong> <a href="#" class="todo">TODO — paste YouTube (Unlisted) link</a></p>
+      <p><strong>Reflection:</strong> I generated a Material 3 colour scheme from a single green seed
+      colour and never hard-coded a hex value again: every screen reads
+      <code>MaterialTheme.colorScheme.*</code>, so light and dark themes work automatically. Cards,
+      typography and shape tokens made the app look consistent across screens.</p>
+    </div>
+
+    <!-- Lab 4 -->
+    <div class="card">
+      <h3>Lab 4 — Navigation and ViewModel</h3>
+      <div class="shots">
+        <figure><img src="assets/lab4_1_home.png" alt="Lab 4 home"><figcaption>Home</figcaption></figure>
+        <figure><img src="assets/lab4_2_stats.png" alt="Lab 4 stats"><figcaption>Stats list</figcaption></figure>
+        <figure><img src="assets/lab4_3_detail.png" alt="Lab 4 detail"><figcaption>Detail: entry/{id}</figcaption></figure>
+        <figure><img src="assets/lab4_4_profile.png" alt="Lab 4 profile"><figcaption>Profile</figcaption></figure>
+      </div>
+      <p><strong>Video:</strong> <a href="#" class="todo">TODO — paste YouTube (Unlisted) link</a></p>
+      <p><strong>Reflection:</strong> Navigation Compose split one giant screen into destinations, and
+      the detail route taught me route arguments (<code>entry/{entryId}</code> with
+      <code>navArgument</code>). Moving state into a single <code>ViewModel</code> fixed the hardest
+      problem: totals logged on one screen now appear on every other screen and survive rotation.</p>
+    </div>
+
+    <!-- Lab 5 -->
+    <div class="card">
+      <h3>Lab 5 — Room Integration</h3>
+      <div class="shots">
+        <figure><img src="assets/lab5_3_home.png" alt="Lab 5 home"><figcaption>Home — Room-backed totals</figcaption></figure>
+        <figure><img src="assets/lab5_1_log.png" alt="Lab 5 log form"><figcaption>Log form — 8 L preview</figcaption></figure>
+        <figure><img src="assets/lab5_2_history.png" alt="Lab 5 history"><figcaption>History — three Room rows</figcaption></figure>
+      </div>
+      <p><strong>Video:</strong> <a href="#" class="todo">TODO — paste YouTube (Unlisted) link</a></p>
+      <p><strong>Reflection:</strong> Lab 5 replaced in-memory lists with a Room database:
+      <code>EcoEntryEntity</code> and <code>ProfileEntity</code> are tables, <code>EcoEntryDao</code>
+      returns a <code>Flow</code> so the UI updates itself, <code>EcoTrackDatabase</code> is a
+      singleton, and a repository sits between the ViewModel and the DAO. Closing and reopening the
+      app now keeps every litre, the user name and the daily goal — and the Database Inspector
+      proves it with rows in <code>ecotrack.db</code>.</p>
+    </div>
+  </section>
+
+  <!-- ================= 3. PROJECT SUBMISSIONS ================= -->
+  <section id="projects">
+    <h2>3. Project Submissions</h2>
+
+    <!-- Project 1 -->
+    <div class="card">
+      <h3>Project 1 — EcoTrack (7 screens, Navigation + ViewModel)</h3>
+      <div class="shots">
+        <figure><img src="assets/p1_01_home_empty.png" alt="Project 1 home empty"><figcaption>Home (0 L)</figcaption></figure>
+        <figure><img src="assets/p1_03_home_named.png" alt="Project 1 home named"><figcaption>Home after naming</figcaption></figure>
+        <figure><img src="assets/p1_05_log_filled.png" alt="Project 1 log"><figcaption>Log with preview</figcaption></figure>
+        <figure><img src="assets/p1_06_history_first.png" alt="Project 1 history"><figcaption>History after save</figcaption></figure>
+        <figure><img src="assets/p1_07_history_three.png" alt="Project 1 history three"><figcaption>Three entries</figcaption></figure>
+      </div>
+      <p>
+        <a class="btn" href="assets/project1_problem_statement.pdf" target="_blank">Problem statement (PDF)</a>
+        <a class="btn" href="#" style="background:#7a8a7c">VSR video <span style="font-size:11px">(TODO link)</span></a>
+        <a class="btn" href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project1" target="_blank" rel="noopener">GitHub repo</a>
+      </p>
+      <p><strong>Lessons learned:</strong> Keeping one shared source of truth (the ViewModel) made
+      every screen agree automatically. I also fixed a real navigation bug: after saving from the Log
+      screen, the History tab restored an old detail route from its saved back stack; restoring the
+      tab with <code>restoreState = false</code> and starting a fresh History destination fixed it.</p>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="card">
+      <h3>Project 2 — EcoTrack 2.0 (9 screens + Room + Firestore + Retrofit + GPS)</h3>
+      <div class="shots">
+        <figure><img src="assets/p2_01_home.png" alt="Project 2 home"><figcaption>Home — 30 L of a 20 L goal</figcaption></figure>
+        <figure><img src="assets/p2_02_log.png" alt="Project 2 log screen"><figcaption>Log — 15 L preview</figcaption></figure>
+        <figure><img src="assets/p2_03_history.png" alt="Project 2 history"><figcaption>History — Room Flow</figcaption></figure>
+        <figure><img src="assets/p2_05_stats.png" alt="Project 2 statistics"><figcaption>Statistics — totals and CO₂ estimate</figcaption></figure>
+        <figure><img src="assets/p2_08_weather.png" alt="Project 2 weather screen"><figcaption>Live &amp; Location — GPS 3.14, 101.69</figcaption></figure>
+        <figure><img src="assets/p2_09_community.png" alt="Project 2 community screen"><figcaption>Community Water Bank — live feed from Firebase project ecotrack-a206675</figcaption></figure>
+      </div>
+      <p>
+        <a class="btn" href="assets/project2_problem_statement.pdf" target="_blank">Problem statement (PDF)</a>
+        <a class="btn" href="assets/project2_vsr_script.pdf" target="_blank">VSR script (PDF)</a>
+        <a class="btn" href="#" style="background:#7a8a7c">VSR video <span style="font-size:11px">(TODO link)</span></a>
+        <a class="btn" href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project2" target="_blank" rel="noopener">GitHub repo</a>
+      </p>
+      <table>
+        <tr><th>Pillar</th><th>Implementation</th></tr>
+        <tr><td>Local persistence</td><td>Room: <code>EcoEntryEntity</code>, <code>ProfileEntity</code>,
+          <code>EcoEntryDao</code>, <code>EcoTrackDatabase</code>, <code>EcoRepository</code></td></tr>
+        <tr><td>Cloud</td><td>Firebase Firestore project <code>ecotrack-a206675</code>,
+          <code>community_bank</code> collection + <code>SnapshotListener</code> live feed
+          (<code>CommunityRepository</code>); Firestore is in asia-southeast1 with test-mode rules.</td></tr>
+        <tr><td>Internet data</td><td>Retrofit <code>GET https://api.open-meteo.com/v1/forecast</code>,
+          Gson parsing, <code>WeatherRepository</code></td></tr>
+        <tr><td>Hardware sensor</td><td>GPS via <code>LocationManager</code> (<code>LocationProvider</code>)
+          + runtime permission request</td></tr>
+      </table>
+      <p><strong>Lessons learned:</strong> Four different data sources (SQLite, HTTP, Firestore, GPS)
+      stay manageable when each one has its own repository and the ViewModel is the only place that
+      combines them. Two bugs taught me the most. After saving, the Home tab kept restoring History:
+      a stale <code>clearBackStack(entries)</code> before the navigation call was corrupting the
+      saved state, and removing it made every tab predictable. On the sensor side, a ten-minute
+      location cache let an old boot fix win; limiting the cache to one minute and preferring the
+      GPS provider made the Kuala Lumpur demo deterministic. Firebase is initialised from three
+      constants instead of a google-services.json file; the submitted build now points to the
+      real project <code>ecotrack-a206675</code> and its Firestore test-mode database.</p>
+    </div>
+  </section>
+
+  <!-- ================= 4. REFLECTION ================= -->
+  <section id="reflection">
+    <h2>4. Reflection &amp; Learning Journey</h2>
+    <div class="card">
+      <h3>Growth from Lab 1 to Project 2</h3>
+      <p>Lab 1 was a static card. Lab 2 added state. Lab 3 made it look like a real app. Lab 4 split
+      it into seven destinations sharing one ViewModel. Lab 5 replaced memory with a Room database.
+      Project 2 connected the app to the world: a REST API, GPS and Firestore. The same EcoTrack
+      idea — one visible number per saved litre — carried through every step.</p>
+      <h3>Challenges</h3>
+      <ul>
+        <li><strong>State vs storage:</strong> understanding that <code>mutableStateOf</code> in a
+        ViewModel survives rotation but not process death, which is exactly why Room is needed.</li>
+        <li><strong>Flows:</strong> changing screens from direct reads to
+        <code>collectAsStateWithLifecycle()</code>, and choosing <code>SharingStarted.Eagerly</code>
+        so pushed screens (Goals) see the cached goal immediately.</li>
+        <li><strong>Build tooling:</strong> Room needs KSP; under AGP 9's built-in Kotlin, KSP's
+        source sets required <code>android.disallowKotlinSourceSets=false</code>.</li>
+        <li><strong>Hardware and cloud:</strong> handling permission denial, a stale GPS cache, a
+        failed Open-Meteo request and a not-yet-configured Firebase project gracefully instead of
+        crashing. The same Firestore code can also run against a local emulator, which made
+        credential-free testing possible.</li>
+        <li><strong>Navigation:</strong> reproducing the issue where the Home tab kept reopening
+        History after a save, tracing it to a stale <code>clearBackStack</code> call, and fixing it
+        by always building a fresh History destination.</li>
+      </ul>
+      <h3>SDG 12 impact</h3>
+      <p>EcoTrack makes household water consumption measurable (12.2), encourages waste prevention
+      through three concrete actions (12.5), and shares live information and community totals
+      (12.8). A 10 L/day reduction is 3,650 L per person per year, and about 13.6 g of CO₂ avoided
+      per litre of hot water saved — formulas that are printed inside the app, not hidden.</p>
+    </div>
+  </section>
+
+  <!-- ================= 5. SKILLS ================= -->
+  <section id="skills">
+    <h2>5. Skills &amp; Tech Stack</h2>
+    <div class="card">
+      <h3>I can use these confidently</h3>
+      <div class="chip-row">
+        <span class="chip">Kotlin</span>
+        <span class="chip">Jetpack Compose</span>
+        <span class="chip">Material 3</span>
+        <span class="chip">Navigation Compose</span>
+        <span class="chip">ViewModel</span>
+        <span class="chip">StateFlow / mutableStateOf</span>
+        <span class="chip">Room (Entity · DAO · Database)</span>
+        <span class="chip">Repository pattern</span>
+        <span class="chip">Retrofit + Gson</span>
+        <span class="chip">REST APIs (Open-Meteo)</span>
+        <span class="chip">Firebase Firestore</span>
+        <span class="chip">LocationManager (GPS)</span>
+        <span class="chip">Runtime permissions</span>
+        <span class="chip">Gradle + KSP</span>
+        <span class="chip">Android Studio / Database Inspector</span>
+        <span class="chip">Git &amp; GitHub</span>
+      </div>
+      <p class="muted">Tools: Android Studio, Android Emulator (Medium_Phone AVD), adb, Gradle 9.6,
+      AGP 9.4.1, Kotlin 2.2.10, Compose BOM 2026.02.01.</p>
+    </div>
+  </section>
+
+  <!-- ================= 6. RESOURCES ================= -->
+  <section id="resources">
+    <h2>6. Resources &amp; References</h2>
+    <div class="card">
+      <ul>
+        <li><strong>Open-Meteo API</strong> — free weather forecast API, no key required:
+          <a href="https://open-meteo.com/" target="_blank">open-meteo.com</a>
+          (endpoint <code>https://api.open-meteo.com/v1/forecast</code>)</li>
+        <li><strong>Android Developers</strong> — Compose, Navigation, ViewModel, Room:
+          <a href="https://developer.android.com/" target="_blank">developer.android.com</a></li>
+        <li><strong>Room codelab</strong> (Unit 6 Pathway 2):
+          <a href="https://developer.android.com/courses/pathways/android-basics-compose-unit-6-pathway-2" target="_blank">Persist data with Room</a></li>
+        <li><strong>Material 3</strong> — colour scheme, typography, shapes:
+          <a href="https://m3.material.io/" target="_blank">m3.material.io</a></li>
+        <li><strong>Firebase Firestore</strong> documentation:
+          <a href="https://firebase.google.com/docs/firestore" target="_blank">firebase.google.com/docs/firestore</a></li>
+        <li><strong>Retrofit</strong> documentation:
+          <a href="https://square.github.io/retrofit/" target="_blank">square.github.io/retrofit</a></li>
+        <li><strong>Libraries:</strong> Room 2.8.5, Retrofit 2.11.0, Firebase BoM 35.3.0,
+          Compose BOM 2026.02.01, navigation-compose 2.10.2.</li>
+        <li><strong>AI assistance acknowledgement:</strong> code scaffolding, README and script
+          drafting were produced with AI assistance; every feature was reviewed and can be explained
+          and modified live during the lab session.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 7. LINKS ================= -->
+  <section id="links">
+    <h2>7. Lab &amp; Project Folder / GitHub Links</h2>
+    <div class="card">
+      <table>
+        <tr><th>Repository</th><th>Link</th></tr>
+        <tr><td>A206675_XiongWeijie_Rimaniza_Project2</td><td><a href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project2" target="_blank" rel="noopener">github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project2</a></td></tr>
+        <tr><td>Project 1 repository</td><td><a href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project1" target="_blank" rel="noopener">github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project1</a></td></tr>
+        <tr><td>Labs repository</td><td><a href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Labs" target="_blank" rel="noopener">github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Labs</a></td></tr>
+      </table>
+
+      <h4>Offline source snapshots</h4>
+      <table>
+        <tr><th>Folder</th><th>Download</th></tr>
+        <tr><td>Lab 1 — UI</td><td><a href="assets/lab1_A206675_Rimaniza_Lab01.zip">lab1_A206675_Rimaniza_Lab01.zip</a></td></tr>
+        <tr><td>Lab 2 — Interaction</td><td><a href="assets/lab2_A206675_XiongWeijie.zip">lab2_A206675_XiongWeijie.zip</a></td></tr>
+        <tr><td>Lab 3 — Material Design</td><td><a href="assets/lab3_A206675_Rimaniza_Lab3.zip">lab3_A206675_Rimaniza_Lab3.zip</a></td></tr>
+        <tr><td>Lab 4 — Navigation</td><td><a href="assets/lab4_A206675_Rimaniza_Lab4.zip">lab4_A206675_Rimaniza_Lab4.zip</a></td></tr>
+        <tr><td>Lab 5 — Room</td><td><a href="assets/lab5_A206675_Rimaniza_Lab5.zip">lab5_A206675_Rimaniza_Lab5.zip</a></td></tr>
+        <tr><td>Project 1 — EcoTrack</td><td><a href="assets/project1_A206675_XiongWeijie_Rimaniza_Project1.zip">project1_A206675_XiongWeijie_Rimaniza_Project1.zip</a></td></tr>
+        <tr><td>Project 2 — EcoTrack 2.0</td><td><a href="assets/project2_A206675_XiongWeijie_Rimaniza_Project2.zip">project2_A206675_XiongWeijie_Rimaniza_Project2.zip</a></td></tr>
+      </table>
+      <p class="muted">This e-Portfolio is hosted on GitHub Pages. All videos are uploaded to YouTube
+      as <strong>Unlisted</strong> and linked from the matching lab / project section above.</p>
+      <p class="muted">Project ZIPs are submitted through UKMFolio with the naming convention
+      <code>MatricNo_Name_Instructor_Project2</code>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  A206675 Xiong Weijie · TM2213 Mobile Application Programming · EcoTrack (SDG 12) · e-Portfolio
+</footer>
+</body>
+</html>
