@@ -24,7 +24,11 @@ Already filled in `index.html`:
 - Project 2 VSR script PDF, Skills, Resources and downloadable ZIP snapshots.
 
 All seven VSR videos and all three GitHub repository links are filled in.
-There are no remaining `TODO` markers in `index.html`.
+There are no remaining `TODO` markers in `index.html`. The page follows the
+companion e-Portfolio guide: inline CSS only, sticky Home / Labs / Projects /
+Reflection / Skills / Resources navigation, responsive embedded YouTube iframes,
+short descriptions, reflections, "View on GitHub" project buttons and a footer
+with name, matric and year.
 
 ## YouTube **Unlisted** videos
 
@@ -35,6 +39,9 @@ There are no remaining `TODO` markers in `index.html`.
 - Lab 5 — <https://youtu.be/KP1R2gDIbe8>
 - Project 1 VSR (≤ 2 min) — <https://youtu.be/9iV8Sa93fMU>
 - Project 2 VSR (≤ 3 min) — <https://youtu.be/RppK1CkHLJ4>
+
+Each video is embedded in its matching Lab or Project card with an iframe; the
+direct YouTube links are kept as well.
 
 The Lab 3–5, Project 1 and Project 2 VSR visuals were assembled with AI editing
 assistance from the student's own screen captures, app screenshots, code and

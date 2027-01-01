@@ -85,6 +85,15 @@
       background: var(--green-pale); color: var(--muted);
       padding: 14px 16px; font-size: 13px; margin: 8px 0;
     }
+    .desc { color: var(--muted); font-size: 14px; margin: 2px 0 10px; }
+    .video-embed {
+      position: relative; width: 100%; padding-bottom: 56.25%; height: 0;
+      margin: 10px 0 14px; border-radius: 10px; overflow: hidden;
+      background: #000; border: 1px solid var(--line);
+    }
+    .video-embed iframe {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
+    }
     .todo {
       display: inline-block; background: var(--amber-bg); color: var(--amber);
       border: 1px solid #f0d48f; border-radius: 6px;
@@ -121,7 +130,7 @@
 </head>
 <body>
 
-<header class="top">
+<header class="top" id="top">
   <div class="wrap">
     <h1>A206675_XiongWeijie_Rimaniza_Project2</h1>
     <p class="sub">Xiong Weijie · e-Portfolio · Bachelor of Computer Science (Software Engineering) · TM2213 Mobile Application Programming · SDG 12</p>
@@ -136,9 +145,10 @@
 </header>
 
 <nav class="bar">
+  <a href="#top">Home</a>
   <a href="#profile">Profile</a>
-  <a href="#labs">Labs 1–5</a>
-  <a href="#projects">Projects 1–2</a>
+  <a href="#labs">Labs</a>
+  <a href="#projects">Projects</a>
   <a href="#reflection">Reflection</a>
   <a href="#skills">Skills</a>
   <a href="#resources">Resources</a>
@@ -184,6 +194,10 @@
     <!-- Lab 1 -->
     <div class="card">
       <h3>Lab 1 — UI (static card layout)</h3>
+      <p class="desc">My first Compose screen: a static EcoTrack card built from layout composables and simple Material 3 components.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/Qpo_fVJq5y0" title="Lab 1 — EcoTrack UI VSR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
       <div class="shots">
         <figure><img src="assets/lab1_1_static_card.png" alt="Lab 1 static EcoTrack card"><figcaption>Static EcoTrack card — no interaction wired yet</figcaption></figure>
       </div>
@@ -197,6 +211,10 @@
     <!-- Lab 2 -->
     <div class="card">
       <h3>Lab 2 — Interaction with Jetpack Compose</h3>
+      <p class="desc">Adding state: text input, a greeting, litres saved, a live preview and the first working progress bar.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/AyAXq3u6sS8" title="Lab 2 — EcoTrack interaction VSR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
       <div class="shots">
         <figure><img src="assets/lab2_1_home.png" alt="Lab 2 home"><figcaption>Home — EcoTrack</figcaption></figure>
         <figure><img src="assets/lab2_2_greeting.png" alt="Lab 2 greeting"><figcaption>Name → greeting</figcaption></figure>
@@ -213,6 +231,10 @@
     <!-- Lab 3 -->
     <div class="card">
       <h3>Lab 3 — Material Design</h3>
+      <p class="desc">Material Design upgrade: a generated light/dark colour scheme, type scale, shapes, cards and an expandable activity card.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/QodCBzrJCe0" title="Lab 3 — EcoTrack Material Design VSR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
       <div class="shots">
         <figure><img src="assets/lab3_1_home.png" alt="Lab 3 home"><figcaption>Material 3 light</figcaption></figure>
         <figure><img src="assets/lab3_2_logged.png" alt="Lab 3 logged"><figcaption>After logging</figcaption></figure>
@@ -228,6 +250,10 @@
     <!-- Lab 4 -->
     <div class="card">
       <h3>Lab 4 — Navigation and ViewModel</h3>
+      <p class="desc">Compose Navigation: five destinations, one shared ViewModel, a typed entry/{entryId} route and state surviving rotation.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/m_04Cz-y4xw" title="Lab 4 — EcoTrack Navigation and ViewModel VSR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
       <div class="shots">
         <figure><img src="assets/lab4_1_home.png" alt="Lab 4 home"><figcaption>Home</figcaption></figure>
         <figure><img src="assets/lab4_2_stats.png" alt="Lab 4 stats"><figcaption>Stats list</figcaption></figure>
@@ -244,6 +270,10 @@
     <!-- Lab 5 -->
     <div class="card">
       <h3>Lab 5 — Room Integration</h3>
+      <p class="desc">Room persistence: Entity, DAO, database, repository and Flow-backed StateFlow so entries survive process death.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/KP1R2gDIbe8" title="Lab 5 — EcoTrack Room integration VSR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
       <div class="shots">
         <figure><img src="assets/lab5_3_home.png" alt="Lab 5 home"><figcaption>Home — Room-backed totals</figcaption></figure>
         <figure><img src="assets/lab5_1_log.png" alt="Lab 5 log form"><figcaption>Log form — 8 L preview</figcaption></figure>
@@ -266,6 +296,10 @@
     <!-- Project 1 -->
     <div class="card">
       <h3>Project 1 — EcoTrack (7 screens, Navigation + ViewModel)</h3>
+      <p class="desc">EcoTrack Project 1: a seven-screen water-saving tracker built with Compose Navigation and a shared ViewModel.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/9iV8Sa93fMU" title="Project 1 — EcoTrack VSR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
       <div class="shots">
         <figure><img src="assets/p1_01_home_empty.png" alt="Project 1 home empty"><figcaption>Home (0 L)</figcaption></figure>
         <figure><img src="assets/p1_03_home_named.png" alt="Project 1 home named"><figcaption>Home after naming</figcaption></figure>
@@ -276,7 +310,7 @@
       <p>
         <a class="btn" href="assets/project1_problem_statement.pdf" target="_blank">Problem statement (PDF)</a>
         <a class="btn" href="https://youtu.be/9iV8Sa93fMU" target="_blank" rel="noopener">VSR video</a>
-        <a class="btn" href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project1" target="_blank" rel="noopener">GitHub repo</a>
+        <a class="btn" href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project1" target="_blank" rel="noopener">View on GitHub</a>
       </p>
       <p><strong>Lessons learned:</strong> Keeping one shared source of truth (the ViewModel) made
       every screen agree automatically. I also fixed a real navigation bug: after saving from the Log
@@ -287,6 +321,10 @@
     <!-- Project 2 -->
     <div class="card">
       <h3>Project 2 — EcoTrack 2.0 (9 screens + Room + Firestore + Retrofit + GPS)</h3>
+      <p class="desc">EcoTrack 2.0: Project 1 plus Room, Firestore, Retrofit/Open-Meteo, GPS and a live Community Water Bank.</p>
+      <div class="video-embed">
+        <iframe src="https://www.youtube.com/embed/RppK1CkHLJ4" title="Project 2 — EcoTrack 2.0 VSR" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+      </div>
       <div class="shots">
         <figure><img src="assets/p2_01_home.png" alt="Project 2 home"><figcaption>Home — 30 L of a 20 L goal</figcaption></figure>
         <figure><img src="assets/p2_02_log.png" alt="Project 2 log screen"><figcaption>Log — 15 L preview</figcaption></figure>
@@ -299,7 +337,7 @@
         <a class="btn" href="assets/project2_problem_statement.pdf" target="_blank">Problem statement (PDF)</a>
         <a class="btn" href="assets/project2_vsr_script.pdf" target="_blank">VSR script (PDF)</a>
         <a class="btn" href="https://youtu.be/RppK1CkHLJ4" target="_blank" rel="noopener">VSR video</a>
-        <a class="btn" href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project2" target="_blank" rel="noopener">GitHub repo</a>
+        <a class="btn" href="https://github.com/XiongWeijie123/A206675_XiongWeijie_Rimaniza_Project2" target="_blank" rel="noopener">View on GitHub</a>
       </p>
       <table>
         <tr><th>Pillar</th><th>Implementation</th></tr>
@@ -438,7 +476,7 @@
         <tr><td>Project 2 — EcoTrack 2.0</td><td><a href="assets/project2_A206675_XiongWeijie_Rimaniza_Project2.zip">project2_A206675_XiongWeijie_Rimaniza_Project2.zip</a></td></tr>
       </table>
       <p class="muted">This e-Portfolio is hosted on GitHub Pages. All videos are uploaded to YouTube
-      as <strong>Unlisted</strong> and linked from the matching lab / project section above.</p>
+      as <strong>Unlisted</strong> and embedded in the matching lab / project section above.</p>
       <p class="muted">Project ZIPs are submitted through UKMFolio with the naming convention
       <code>MatricNo_Name_Instructor_Project2</code>.</p>
     </div>
@@ -447,7 +485,7 @@
 </main>
 
 <footer>
-  A206675 Xiong Weijie · TM2213 Mobile Application Programming · EcoTrack (SDG 12) · e-Portfolio
+  A206675 Xiong Weijie · TM2213 Mobile Application Programming · EcoTrack (SDG 12) · e-Portfolio · © 2027
 </footer>
 </body>
 </html>
