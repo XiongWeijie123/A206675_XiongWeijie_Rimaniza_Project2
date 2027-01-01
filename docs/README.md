@@ -33,7 +33,7 @@ There are no remaining `TODO` markers in `index.html`.
 - Lab 3 — <https://youtu.be/QodCBzrJCe0>
 - Lab 4 — <https://youtu.be/m_04Cz-y4xw>
 - Lab 5 — <https://youtu.be/KP1R2gDIbe8>
-- Project 1 VSR (≤ 2 min) — <https://youtu.be/9tV8Sa93fMU>
+- Project 1 VSR (≤ 2 min) — <https://youtu.be/9iV8Sa93fMU>
 - Project 2 VSR (≤ 3 min) — <https://youtu.be/RppK1CkHLJ4>
 
 The Lab 3–5, Project 1 and Project 2 VSR visuals were assembled with AI editing
